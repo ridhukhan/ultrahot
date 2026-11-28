@@ -372,7 +372,32 @@ export default function Home() {
           </button>
         </section>
 
-        {/* ৭. সার্টিফিকেট ও মান নিয়ন্ত্রণ সেকশন */}
+        {/* ৭. আমাদের প্রোডাক্টের আসল কাজ (৩টি ইমেজ সিরিয়াল অনুযায়ী) */}
+        <section style={styles.realWorkSection}>
+          <div style={styles.realWorkBadge}>⚡ প্রমাণিত কার্যকারিতা</div>
+          <h2 style={styles.darkHeading}>আমাদের প্রোডাক্টের আসল কাজ</h2>
+          <p style={{ color: "#475569", fontSize: "15px", marginBottom: "24px" }}>
+            নিচের ছবিগুলোতে দেখুন কীভাবে এটি কাজ করে
+          </p>
+
+          <div style={styles.realWorkGrid}>
+            {["/hottimage1.jpeg", "/hottimage2.jpeg", "/hottimage3.jpeg"].map((imgSrc, index) => (
+              <div key={index} style={styles.realWorkCard}>
+                <img
+                  src={imgSrc}
+                  alt={`আমাদের প্রোডাক্টের আসল কাজ ${index + 1}`}
+                  style={styles.realWorkImg}
+                />
+              </div>
+            ))}
+          </div>
+
+          <button onClick={scroll} className="cta-btn" style={styles.primaryCta}>
+            🛒 অর্ডার করতে ক্লিক করুন
+          </button>
+        </section>
+
+        {/* ৮. সার্টিফিকেট ও মান নিয়ন্ত্রণ সেকশন */}
         <section style={styles.certSection}>
           <div style={styles.certBadge}>🛡️ ল্যাব টেস্টেড ও অনুমোদিত</div>
           <h2 style={styles.darkHeading}>সার্টিফিকেট ও মান নিয়ন্ত্রণ</h2>
@@ -387,7 +412,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ৮. কাস্টমার রিভিউ সেকশন (Right-to-Left Auto Scroll) */}
+        {/* ৯. কাস্টমার রিভিউ সেকশন (Right-to-Left Auto Scroll) */}
         <section style={styles.reviewSection}>
           <div style={styles.reviewBadge}>⭐ ১০০০+ সন্তুষ্ট গ্রাহকের মতামত</div>
           <h2 style={styles.darkHeading}>সম্মানিত ক্রেতাদের রিভিউ</h2>
@@ -406,10 +431,8 @@ export default function Home() {
                 animation: "scrollLeft 32s linear infinite",
               }}
             >
-              {/* স্মুথ লুপের জন্য অ্যারেটি ২ বার ম্যাপ করা হয়েছে */}
               {[...customerReviews, ...customerReviews].map((item, idx) => (
                 <div key={idx} style={styles.reviewCard}>
-                  {/* উপরের অংশ: অ্যাভাটার, নাম, জেলা ও ৫ স্টার */}
                   <div style={styles.reviewHeader}>
                     <div style={styles.avatarCircle}>{item.initial}</div>
 
@@ -418,7 +441,6 @@ export default function Home() {
                         <h4 style={{ margin: 0, fontSize: "16px", fontWeight: "800", color: "#0f172a" }}>
                           {item.name}
                         </h4>
-                        {/* ৫ স্টার রেটিং */}
                         <div style={{ display: "flex", gap: "2px", color: "#f59e0b" }}>
                           <FaStar size={13} />
                           <FaStar size={13} />
@@ -431,7 +453,6 @@ export default function Home() {
                     </div>
                   </div>
 
-                  {/* রিভিউ টেক্সট */}
                   <p style={styles.reviewText}>"{item.review}"</p>
                 </div>
               ))}
@@ -443,7 +464,7 @@ export default function Home() {
           </button>
         </section>
 
-        {/* ৯. অর্ডার ফর্ম সেকশন */}
+        {/* ১০. অর্ডার ফর্ম সেকশন */}
         <section ref={orderFormRef} style={styles.formSection}>
           <div style={styles.formHeaderBanner}>
             অর্ডার করতে নিচের ফরমটি সঠিক তথ্য দিয়ে পূরণ করুন
@@ -823,6 +844,45 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
+  },
+  /* আমাদের প্রোডাক্টের আসল কাজ সেকশন CSS */
+  realWorkSection: {
+    padding: "36px 20px",
+    textAlign: "center",
+    backgroundColor: "#fffbeb",
+    borderTop: "1px solid #fde68a",
+  },
+  realWorkBadge: {
+    display: "inline-block",
+    backgroundColor: "#fef3c7",
+    color: "#b45309",
+    border: "1px solid #fcd34d",
+    padding: "5px 14px",
+    borderRadius: "999px",
+    fontSize: "13px",
+    fontWeight: "700",
+    marginBottom: "10px",
+  },
+  realWorkGrid: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "18px",
+    maxWidth: "380px",
+    margin: "0 auto 10px",
+  },
+  realWorkCard: {
+    padding: "5px",
+    borderRadius: "20px",
+    background: "linear-gradient(135deg, #f59e0b, #ef4444, #8b5cf6)",
+    boxShadow: "0 14px 28px rgba(15, 23, 42, 0.14)",
+    overflow: "hidden",
+  },
+  realWorkImg: {
+    width: "100%",
+    height: "auto",
+    borderRadius: "16px",
+    display: "block",
+    backgroundColor: "#ffffff",
   },
   /* সার্টিফিকেট সেকশন CSS */
   certSection: {
