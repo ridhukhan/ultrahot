@@ -69,6 +69,15 @@ export default function Home() {
   const orderFormRef = useRef(null);
 
   const scroll = () => {
+    // ১. অর্ডার বাটনে ক্লিক করলে InitiateCheckout ইভেন্ট ফায়ার হবে
+    if (typeof window !== "undefined" && window.fbq) {
+      window.fbq("track", "InitiateCheckout", {
+        content_name: "Ultra Hot Capsules",
+        value: 1250,
+        currency: "BDT",
+      });
+    }
+
     orderFormRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "center",
@@ -86,7 +95,7 @@ export default function Home() {
     e.preventDefault();
 
     if (!name.trim() || !area.trim() || !phone.trim()) {
-      toast.error("দয়া করে আপনার নাম, ঠিকানা এবং মোবাইল নাম্বার পূরণ করুন!");
+      toast.error("দয়া করে আপনার নাম, ঠিকানা এবং মোবাইল নাম্বার পূরণ করুন!");
       return;
     }
 
@@ -110,6 +119,16 @@ export default function Home() {
       const resdata = await res.json();
 
       if (resdata.success) {
+        // ২. অর্ডার কনফার্ম হলে Purchase ইভেন্ট ফায়ার হবে
+        if (typeof window !== "undefined" && window.fbq) {
+          window.fbq("track", "Purchase", {
+            content_name: "Ultra Hot Capsules",
+            num_items: quantity,
+            value: totalPrice,
+            currency: "BDT",
+          });
+        }
+
         toast.success("অভিনন্দন! আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে 🎉");
 
         const params = new URLSearchParams({
@@ -128,15 +147,14 @@ export default function Home() {
           router.push(`/thank-you?${params.toString()}`);
         }, 1200);
       } else {
-        toast.error("সার্ভার সমস্যার কারণে অর্ডার সম্পন্ন হয়নি। আবার চেষ্টা করুন।");
+        toast.error("সার্ভার সমস্যার কারণে অর্ডার সম্পন্ন হয়নি। আবার চেষ্টা করুন।");
       }
     } catch (error) {
-      toast.error("নেটওয়ার্ক সমস্যা! দয়া করে কিছুক্ষণ পর আবার চেষ্টা করুন।");
+      toast.error("নেটওয়ার্ক সমস্যা! দয়া করে কিছুক্ষণ পর আবার চেষ্টা করুন।");
     } finally {
       setLoading(false);
     }
   };
-
   return (
     <div style={styles.pageWrapper}>
       {/* গ্লোবাল অ্যানিমেশন ও স্ক্রলিং CSS */}
