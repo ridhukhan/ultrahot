@@ -73,7 +73,7 @@ export default function Home() {
     if (typeof window !== "undefined" && window.fbq) {
       window.fbq("track", "InitiateCheckout", {
         content_name: "Ultra Hot Capsules",
-        value: 1250,
+        value: 990,
         currency: "BDT",
       });
     }
@@ -89,7 +89,7 @@ export default function Home() {
   const [phone, setPhone] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
-  const price = 1250;
+  const price = 990;
 
   const handle = async (e) => {
     e.preventDefault();
@@ -276,9 +276,9 @@ export default function Home() {
 
             <div style={styles.priceTag}>
               <span style={{ textDecoration: "line-through", color: "#94a3b8", fontSize: "20px", marginRight: "10px" }}>
-                ৳1500
+                ৳990
               </span>
-              <span>৳1250</span>
+              <span>৳990</span>
             </div>
 
             <hr style={{ border: "none", borderTop: "1px dashed #cbd5e1", margin: "18px 0" }} />
