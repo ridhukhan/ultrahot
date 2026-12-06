@@ -286,7 +286,7 @@ export default function Home() {
             <div style={styles.packageList}>
               <div style={styles.packageRow}>
                 <CiCircleCheck size={24} color="#059669" />
-                <span>৬০ টি ক্যাপসুল (২ মাসের পূর্ণ কোর্স)</span>
+                <span> ৩০ টি ক্যাপসুল (১ মাসের পূর্ণ কোর্স)</span>
               </div>
               <div style={styles.packageRow}>
                 <CiCircleCheck size={24} color="#059669" />
@@ -359,7 +359,7 @@ export default function Home() {
         <section style={styles.whiteCard}>
           <h2 style={styles.darkHeading}>💊 ক্যাপসুল সেবন বিধি</h2>
           <p style={{ color: "#475569", fontSize: "15px", lineHeight: "1.6", marginBottom: "20px" }}>
-            প্রতিদিন রাত্রে খাবার পর একটি করে ক্যাপসুল খাবেন। এক বোতলে ৬০ টি ক্যাপসুল আছে, যা ২ মাসের পূর্ণাঙ্গ কোর্স।
+            প্রতিদিন রাত্রে খাবার পর একটি করে ক্যাপসুল খাবেন। এক বোতলে ৩০ টি ক্যাপসুল আছে, যা ১ মাসের পূর্ণাঙ্গ কোর্স।
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -374,7 +374,7 @@ export default function Home() {
               <div style={{ ...styles.usageIcon, backgroundColor: "#dbeafe", color: "#1d4ed8" }}>
                 <SlCalender size={20} />
               </div>
-              <span>৬০টি ক্যাপসুল - পূর্ণ ২ মাসের কোর্স</span>
+              <span>৩০ টি ক্যাপসুল - পূর্ণ ১ মাসের কোর্স</span>
             </div>
 
             <div style={styles.usageCard}>
